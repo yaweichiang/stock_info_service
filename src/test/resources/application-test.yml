@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/stock_info_db_test
+    username: ${DB_USERNAME:yawei}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+
+line:
+  bot:
+    channel-access-token: test-token
+    api-url: http://localhost:9999/mock-line

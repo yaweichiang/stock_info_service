@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: stock-info-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/stock_info_db
+    username: ${DB_USERNAME:yawei}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+line:
+  bot:
+    channel-access-token: ${LINE_CHANNEL_ACCESS_TOKEN:}
+    api-url: https://api.line.me/v2/bot/message/push
+
+twse:
+  api:
+    base-url: https://openapi.twse.com.tw/v1
+    dividend-endpoint: /exchangeReport/TWT49U
+  tpex:
+    base-url: https://www.tpex.org.tw/openapi/v1
+    dividend-endpoint: /tpex_mainboard_exdividend_dates
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.yawei.stockinfoservice: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
